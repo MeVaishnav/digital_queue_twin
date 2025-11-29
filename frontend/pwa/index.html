@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queue Twin PWA</title></head><body>
+<h2>Queue Twin PWA - Minimal</h2>
+<div id="list">Loading...</div>
+<script>
+async function load(){
+ const res=await fetch('/locations');
+ if(res.ok){
+   const data=await res.json();
+   document.getElementById('list').innerText=JSON.stringify(data, null,2);
+ } else {
+   document.getElementById('list').innerText='No locations';
+ }
+}
+load();
+</script>
+</body></html>
